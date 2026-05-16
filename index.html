@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> Study Guidance</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Background Matrix Context -->
+  <div class="bg-animation"></div>
+
+  <!-- Navbar Header -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"></div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#guidance">Study Guide</a></li>
+        <li><a href="#tracks">Tracks</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#tips">Tips</a></li>
+      </ul> <button class="nav-btn">Join Now</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Future <span>Cyber</span><br>Leaders Start Here</h1>
+      <p>
+        Learn programming, cybersecurity, AI, networking,
+        robotics, and problem solving with modern study guidance
+        for students.
+      </p>
+      <div class="hero-buttons">
+        <a href="#guidance" class="primary-btn" style="text-decoration: none; display: inline-block;">Start Learning</a>
+        <a href="#tracks" class="secondary-btn" style="text-decoration: none; display: inline-block;">Explore Tracks</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <div class="glass-card">
+        <h3>COURSE</h3>
+        <div class="progress-box">
+          <p>Cyber Security</p>
+          <div class="progress"><span style="width: 92%;"></span></div>
+        </div>
+        <div class="progress-box">
+          <p>Programming</p>
+          <div class="progress"><span style="width: 85%;"></span></div>
+        </div>
+        <div class="progress-box">
+          <p>AI & Robotics</p>
+          <div class="progress"><span style="width: 78%;"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Guidance Hub Dashboard -->
+  <section id="guidance" class="section guidance-hub">
+    <h2>Camp Learning Dashboard</h2>
+    
+    <div class="tab-menu">
+      <button class="tab-link active" onclick="openTab(event, 'resources')">🎯 Core Resources</button>
+      <button class="tab-link" onclick="openTab(event, 'roadmap')">🗺️ Weekly Roadmap</button>
+      <button class="tab-link" onclick="openTab(event, 'tracker')">✅ Task Progress</button>
+    </div>
+
+    <!-- Tab 1: Core Resources Content -->
+    <div id="resources" class="tab-content active-content">
+      <div class="track-container">
+        <div class="track-card">
+          <h3>Linux & Tools</h3>
+          <p>Master the Bash command line. Essential for navigating servers and cybersecurity environments.</p>
+          <a href="https://lunexai.io/" target="_blank" class="guide-link">OverTheWire Labs →</a>
+        </div>
+        <div class="track-card">
+          <h3>Web Dev & Python</h3>
+          <p>Build real web tools with JavaScript, then automate backend tasks using pure Python scripts.</p>
+          <a href="https://www.w3schools.com" target="_blank" class="guide-link">W3Schools Guide →</a>
+        </div>
+        <div class="track-card">
+          <h3>Security Sandbox</h3>
+          <p>Practice penetration testing and defensive engineering legally in gamified environments.</p>
+          <a href="https://alison.com/course/diploma-in-ethical-hacking?utm_source=google&utm_medium=cpc&utm_campaign=Branding_Ethiopia&gad_source=1&gad_campaignid=23851262531&gbraid=0AAAAADt7cD2sH9JLksM3e_6m_pZaMFLyU&gclid=CjwKCAjwq6DQBhBVEiwA4ZD5XBy24V2dBvQOJIBGrdJc02yGa8fFs23ucRj6uWBqCI4H39_00PTeBRoC5sYQAvD_BwE" target="_blank" class="guide-link">TryHackMe Rooms →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Weekly Roadmap Content -->
+    <div id="roadmap" class="tab-content">
+      <div class="roadmap-timeline">
+        <div class="timeline-item">
+          <h4>Week 1-2: Setup & Fundamentals</h4>
+          <p>Configure your coding space (VS Code, Git, WSL, or VirtualBox). Learn basic algorithms and foundational networking protocols (IP, DNS, OSI Layers).</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Week 3-4: Build & Protect</h4>
+          <p>Create secure UI web layouts using CSS grids. Dive into web vulnerabilities like cross-site scripting (XSS) and SQL Injection.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>Week 5+: Capstone Project</h4>
+          <p>Integrate an AI service or automate a network firewall script. Polish your project to showcase it directly to INSA mentors.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Task Progress Tracker Content -->
+    <div id="tracker" class="tab-content">
+      <div class="tracker-status">
+        <h3>Your Milestone Checklist</h3>
+        <p>Complete these tasks to scale up your score.</p>
+        <div class="progress" style="height: 15px; margin: 15px 0 25px 0; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden;">
+          <span id="tracker-bar" style="width: 0%; height: 100%; background: #ffd700; display: block; transition: width 0.4s ease; box-shadow: 0 0 10px #ffd700;"></span>
+        </div>
+        <span id="tracker-text" style="color: #ffd700; font-weight: 600;">0% Completed</span>
+      </div>
+      
+      <div class="checklist">
+        <label class="check-item">
+          <input type="checkbox" onchange="evaluateProgress()"> Set up local Git repository and link it to GitHub.
+        </label>
+        <label class="check-item">
+          <input type="checkbox" onchange="evaluateProgress()"> Practice basic file management commands in Linux terminal.
+        </label>
+        <label class="check-item">
+          <input type="checkbox" onchange="evaluateProgress()"> Create a responsive page using HTML & modern CSS layouts.
+        </label>
+        <label class="check-item">
+          <input type="checkbox" onchange="evaluateProgress()"> Understand the core functions of TCP/IP and standard ports.
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Tracks Section -->
+  <section class="tracks" id="tracks">
+    <h2>Learning Tracks</h2>
+    <div class="track-container">
+      <div class="track-card">
+        <div class="icon">💻</div>
+        <h3>Programming</h3>
+        <p>Learn HTML, CSS, JavaScript, Python, algorithms, and real coding projects.</p>
+      </div>
+      <div class="track-card">
+        <div class="icon">🛡️</div>
+        <h3>Cyber Security</h3>
+        <p>Understand ethical hacking, cyber defense, networking, and online protection.</p>
+      </div>
+      <div class="track-card">
+        <div class="icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Explore AI tools, machine learning, robotics, and future technologies.</p>
+      </div>
+      <div class="track-card">
+        <div class="icon">🌐</div>
+        <h3>Networking</h3>
+        <p>Learn internet systems, routers, servers, cloud systems, and connectivity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Schedule Plan -->
+  <section class="schedule" id="schedule">
+    <h2>Daily Learning Plan</h2>
+    <div class="schedule-container">
+      <div class="schedule-box">
+        <h3>Morning</h3>
+        <p>Programming Practice</p>
+      </div>
+      <div class="schedule-box">
+        <h3>Afternoon</h3>
+        <p>Cyber Security Labs</p>
+      </div>
+      <div class="schedule-box">
+        <h3>Evening</h3>
+        <p>AI Projects & Team Work</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Tips Section -->
+  <section class="tips" id="tips">
+    <h2>Study Tips</h2>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <h3>📚 Practice Daily</h3>
+        <p>Spend at least 1 hour every day coding and solving technology problems.</p>
+      </div>
+      <div class="tip-card">
+        <h3>🧠 Build Projects</h3>
+        <p>Real projects improve your skills faster than only reading theory.</p>
+      </div>
+      <div class="tip-card">
+        <h3>🚀 Stay Curious</h3>
+        <p>Explore new technologies and ask questions during the camp program.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact/Registration Call-to-Action -->
+  <section class="contact" id="contact">
+    <div class="contact-box">
+      <h2>Join The Future</h2>
+      <p>Start your technology journey with modern learning, innovation, and creativity.</p>
+      <button class="primary-btn">Register Now</button>
+    </div>
+  </section>
+
+  <!-- Footer Layout -->
+  <footer>
+    <p>© 2026| Designed By Mikiyas</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
